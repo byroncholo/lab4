@@ -1,0 +1,458 @@
+\documentclass[12pt]{book}
+
+%These tell TeX which packages to use.
+\usepackage{array,epsfig}
+\usepackage{amsmath}
+%\usepackage[english]{babel}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsxtra}
+\usepackage{amsthm}
+\usepackage{xcolor}
+\usepackage{enumitem} % for custom enumerate labels
+
+%%%%%% PYTHON CODE  %%%%%%%%%%%%
+\usepackage{xcolor}
+\definecolor{maroon}{cmyk}{0, 0.87, 0.68, 0.32}
+\definecolor{halfgray}{gray}{0.55}
+\definecolor{ipython_frame}{RGB}{207, 207, 207}
+\definecolor{ipython_bg}{RGB}{247, 247, 247}
+\definecolor{ipython_red}{RGB}{186, 33, 33}
+\definecolor{ipython_green}{RGB}{0, 128, 0}
+\definecolor{ipython_cyan}{RGB}{64, 128, 128}
+\definecolor{ipython_purple}{RGB}{170, 34, 255}
+
+\usepackage{listings}
+\lstset{
+	breaklines=true,
+	%
+	extendedchars=true,
+	literate=
+	{á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+	{Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+	{à}{{\`a}}1 {è}{{\`e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+	{À}{{\`A}}1 {È}{{\'E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
+	{ä}{{\"a}}1 {ë}{{\"e}}1 {ï}{{\"i}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+	{Ä}{{\"A}}1 {Ë}{{\"E}}1 {Ï}{{\"I}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+	{â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
+	{Â}{{\^A}}1 {Ê}{{\^E}}1 {Î}{{\^I}}1 {Ô}{{\^O}}1 {Û}{{\^U}}1
+	{œ}{{\oe}}1 {Œ}{{\OE}}1 {æ}{{\ae}}1 {Æ}{{\AE}}1 {ß}{{\ss}}1
+	{ç}{{\c c}}1 {Ç}{{\c C}}1 {ø}{{\o}}1 {å}{{\r a}}1 {Å}{{\r A}}1
+	{€}{{\EUR}}1 {£}{{\pounds}}1
+}
+
+%%
+%% Python definition (c) 1998 Michael Weber
+%% Additional definitions (2013) Alexis Dimitriadis
+%% modified by me (should not have empty lines)
+%%
+\lstdefinelanguage{iPython}{
+	morekeywords={access,and,break,class,continue,def,del,elif,else,except,exec,finally,for,from,global,if,import,in,is,lambda,not,or,pass,print,raise,return,try,while},%
+	%
+	% Built-ins
+	morekeywords=[2]{abs,all,any,basestring,bin,bool,bytearray,callable,chr,classmethod,cmp,compile,complex,delattr,dict,dir,divmod,enumerate,eval,execfile,file,filter,float,format,frozenset,getattr,globals,hasattr,hash,help,hex,id,input,int,isinstance,issubclass,iter,len,list,locals,long,map,max,memoryview,min,next,object,oct,open,ord,pow,property,range,raw_input,reduce,reload,repr,reversed,round,set,setattr,slice,sorted,staticmethod,str,sum,super,tuple,type,unichr,unicode,vars,xrange,zip,apply,buffer,coerce,intern},%
+	%
+	sensitive=true,%
+	morecomment=[l]\#,%
+	morestring=[b]',%
+	morestring=[b]",%
+	%
+	morestring=[s]{'''}{'''},% used for documentation text (mulitiline strings)
+	morestring=[s]{"""}{"""},% added by Philipp Matthias Hahn
+	%
+	morestring=[s]{r'}{'},% `raw' strings
+	morestring=[s]{r"}{"},%
+	morestring=[s]{r'''}{'''},%
+	morestring=[s]{r"""}{"""},%
+	morestring=[s]{u'}{'},% unicode strings
+	morestring=[s]{u"}{"},%
+	morestring=[s]{u'''}{'''},%
+	morestring=[s]{u"""}{"""},%
+	%
+	% {replace}{replacement}{lenght of replace}
+	% *{-}{-}{1} will not replace in comments and so on
+	literate=
+	{á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+	{Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+	{à}{{\`a}}1 {è}{{\`e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+	{À}{{\`A}}1 {È}{{\'E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
+	{ä}{{\"a}}1 {ë}{{\"e}}1 {ï}{{\"i}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+	{Ä}{{\"A}}1 {Ë}{{\"E}}1 {Ï}{{\"I}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+	{â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
+	{Â}{{\^A}}1 {Ê}{{\^E}}1 {Î}{{\^I}}1 {Ô}{{\^O}}1 {Û}{{\^U}}1
+	{œ}{{\oe}}1 {Œ}{{\OE}}1 {æ}{{\ae}}1 {Æ}{{\AE}}1 {ß}{{\ss}}1
+	{ç}{{\c c}}1 {Ç}{{\c C}}1 {ø}{{\o}}1 {å}{{\r a}}1 {Å}{{\r A}}1
+	{€}{{\EUR}}1 {£}{{\pounds}}1,
+	%
+	literate=
+	*{+}{{{\color{ipython_purple}+}}}1
+	{-}{{{\color{ipython_purple}-}}}1
+	{*}{{{\color{ipython_purple}$^\ast$}}}1
+	{/}{{{\color{ipython_purple}/}}}1
+	{^}{{{\color{ipython_purple}\^{}}}}1
+	{?}{{{\color{ipython_purple}?}}}1
+	{!}{{{\color{ipython_purple}!}}}1
+	{\%}{{{\color{ipython_purple}\%}}}1
+	{<}{{{\color{ipython_purple}<}}}1
+	{>}{{{\color{ipython_purple}>}}}1
+	{|}{{{\color{ipython_purple}|}}}1
+	{\&}{{{\color{ipython_purple}\&}}}1
+	{~}{{{\color{ipython_purple}~}}}1
+	%
+	{==}{{{\color{ipython_purple}==}}}2
+	{<=}{{{\color{ipython_purple}<=}}}2
+	{>=}{{{\color{ipython_purple}>=}}}2
+	%
+	{+=}{{{+=}}}2
+	{-=}{{{-=}}}2
+	{*=}{{{$^\ast$=}}}2
+	{/=}{{{/=}}}2,
+	%
+	%   identifierstyle=\color{red}\ttfamily,
+	commentstyle=\color{ipython_cyan}\ttfamily,
+	stringstyle=\color{ipython_red}\ttfamily,
+	keepspaces=true,
+	showspaces=false,
+	showstringspaces=false,
+	%
+	rulecolor=\color{ipython_frame},
+	frame=single,
+	frameround={t}{t}{t}{t},
+	framexleftmargin=6mm,
+	numbers=left,
+	numberstyle=\tiny\color{halfgray},
+	%
+	%
+	backgroundcolor=\color{ipython_bg},
+	%   extendedchars=true,
+	basicstyle=\scriptsize\ttfamily,
+	keywordstyle=\color{ipython_green}\ttfamily,
+	escapechar=\¢,escapebegin=\color{ipython_green},
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%paquetes para el pseudocodigo: 
+%\usepackage{algorithm}%
+%\usepackage{algorithmicx}%
+%\usepackage{algpseudocode}%
+\usepackage{listings}%
+\usepackage[linesnumbered,ruled,noend]{algorithm2e}
+
+
+\usepackage{mathrsfs}
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{fancybox}
+\usepackage{aligned-overset}
+\usepackage{comment}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{caption} % For captions
+\usepackage{subcaption}
+
+\usepackage{mdframed}
+
+\usepackage{chngcntr}
+\counterwithout{chapter}{section} % If chapter was subordinate to section
+\renewcommand{\thesection}{\arabic{section}}
+
+%Here I define some theorem styles and shortcut commands for symbols I use often
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+%\theoremstyle{preposition}
+\newtheorem{preposition}{\textbf{Proposition}}
+
+
+\newtheorem{lemma}[theorem]{\textbf{Lemma}}
+\newtheorem{corollary}{\textbf{Corollary}}
+%\newtheorem*{sol}{Solution}
+\newtheorem*{prof}{Proof}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem*{sol}{\textbf{Solution}}
+\newtheorem{ex}{\textbf{Exercise}}[section]
+
+%\theoremstyle{exercise}
+%\newtheorem{exercise}{Worked exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%% Define Color %%%
+\usepackage{xcolor}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0,5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{blackcolour}{rgb}{0.95,0.95,0.92}
+%%%%%% Python style %%%%%%%%%%%%%%%%
+\lstdefinestyle{Pythonstyle}{
+	language= Python, %programing languague
+	backgroundcolor=\color{blackcolour}, % background color
+	commentstyle=\color{codegreen}, % comment style
+	keywordstyle=\color{magenta}, % keyword style
+	numberstyle= \tiny\color{codegray}, % the style used for the line-numbers
+	stringstyle=\color{codepurple}, % string literal style
+	basicstyle=\ttfamily\footnotesize ,% the size of the fonts used for the code
+	breakatwhitespace=false, %sets if automatic breaks should only happen at whitespace.
+	breaklines=true, %sets automatic line breaking
+	captionpos=b, % sets the caption-position to bottom
+	keepspaces=true, %keeps spaces in text
+	numbers=left, % where to put the line-numbers
+	numbersep=5pt, % how far the line-numbers are from the code
+	showspaces=false, % show spaces averywhere sdding particular underscores
+	showstringspaces=false, % underline spaces within atrings only
+	showtabs=false, % show tabs within strings adding particular underscores
+	tabsize =2 %sets defaul tabsize to 2 spaces
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\ra}{\rightarrow}
+\newcommand{\surj}{\twoheadrightarrow}
+\newcommand{\graph}{\mathrm{graph}}
+\newcommand{\bb}[1]{\mathbb{#1}}
+\newcommand{\Z}{\bb{Z}}
+\newcommand{\Q}{\bb{Q}}
+\newcommand{\R}{\bb{R}}
+\newcommand{\C}{\bb{C}}
+\newcommand{\N}{\bb{N}}
+\newcommand{\M}{\mathbf{M}}
+\newcommand{\m}{\mathbf{m}}
+\newcommand{\MM}{\mathscr{M}}
+\newcommand{\HH}{\mathscr{H}}
+\newcommand{\Om}{\Omega}
+\newcommand{\Ho}{\in\HH(\Om)}
+\newcommand{\bd}{\partial}
+\newcommand{\del}{\partial}
+\newcommand{\bardel}{\overline\partial}
+\newcommand{\textdf}[1]{\textbf{\textsf{#1}}\index{#1}}
+\newcommand{\img}{\mathrm{img}}
+\newcommand{\ip}[2]{\left\langle{#1},{#2}\right\rangle}
+\newcommand{\inter}[1]{\mathrm{int}{#1}}
+\newcommand{\exter}[1]{\mathrm{ext}{#1}}
+\newcommand{\cl}[1]{\mathrm{cl}{#1}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\cnt}{\mathrm{ct}}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\LL}{\mathbf{L}}
+\newcommand{\UU}{\mathbf{U}}
+\newcommand{\support}{\mathrm{support}}
+\newcommand{\AND}{\;\wedge\;}
+\newcommand{\OR}{\;\vee\;}
+\newcommand{\Oset}{\varnothing}
+\newcommand{\st}{\ni}
+\newcommand{\wh}{\widehat}
+
+%Pagination stuff.
+\setlength{\topmargin}{-.3 in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\evensidemargin}{0in}
+\setlength{\textheight}{9.in}
+\setlength{\textwidth}{6.5in}
+\pagestyle{empty}
+
+%%%%%%%%%%%%%%%%%%%%%% COMMANDS  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\providecommand{\norm}[1]{\lVert#1\rVert}
+\newtheorem{nombre del entorno}[theorem]{nombre en el texto}
+
+\newenvironment{code}
+{\par\begingroup\ttfamily\obeylines\obeyspaces}
+{\endgroup\par}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+	\begin{center}
+				\begin{figure}[H]
+						\centering
+						\includegraphics[width=0.4 \textwidth]{../images/logo} 
+						\centering   
+					\end{figure}
+		{\Large \textbf{Algorithms}} \\ 
+		ECMC1018\\
+		%\hspace{0.5cm} HW 1}\\%
+	\textbf{Cholo Zambonino Byron}\\ %You should put your name here
+	Date:  March 2026 %You should write the date here.
+\end{center}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Comienza aqui %%%%%%%%%%%
+\section{Exhaustive Search}
+\begin{ex}
+	Solve the $0/1$ Knapsack problem using exhaustive seach. Generate the problem, capacity. weights, and values randomly for a problem of size n. You could also use a benchmark dataset if you wish. Find which is the biggest problem of size n that you can solve in $10$ min. You will have to record in a table the execution time for each $n= 4, 5, 6, \dots$ 
+\end{ex}
+\begin{sol}
+	We recall the problem statement: Given a set of $n$ items $\{0,1,\ldots,n-1\}$ of known weights $w_1, \dots, w_n$ and values $v_1, \dots, v_n$ and a Knapsack. The goal is to find the most valuable set of items that fit into the Knapsack. For each item we have only two option: take the item or not.
+	
+	Since we are going to do exhaustive search to solve this problem, we need to check all subsets of $n$ items, which is $2^n$ possible solutions.
+	For each item, we compute the total weight and total value of each. We shall choose the optima subset that is less than the capacity of the Knapsack($M$) and has the highest total value. Summarizing we need
+	\[
+	\left\{
+	\begin{aligned}
+		\text{maximize } & \sum_{k=1}^{n} v_k a_k \\
+		\text{subject to } & \sum_{k=1}^{n} w_k a_k \le M, \\
+		& a_k \in \{0,1\}, \\
+		& 1 \le k \le n.
+	\end{aligned}
+	\right.
+	\]
+	
+	Some details of the implementation are presented here: Because every subset of $n$ items can be described by $n$ yes/no decisions. For each item $i$, there are only two possibilities, we can use bit: $1=$ take item and $0 = $ do not take. Then a subset can be encoded be a binary string of length $n$.
+	
+	\begin{lemma}
+		This method gives all subsets.
+	\end{lemma}	
+	\begin{proof}
+		The idea of the proof is the following. Suppose there are $\{0,1,\ldots,n-1\}$ items. Pick any $A \in \{0,1,\ldots,n-1\}$. We may build a binary string  $a_{n-1}\dots a_1 a_0$
+		\[
+		a_i =
+		\begin{cases}
+			1, & \text{if } i \in A,\\
+			0, & \text{if } i \notin A.
+		\end{cases}
+		\]
+		hence each subset gives exactly one binary pattern. 
+		Conversely, if you start with any binary pattern of lenght say $cn_1\dots c1c0$, we can recover $A$ by 
+		\[
+		i \in A \iff c_i = 1.
+		\]
+		 Therefore, each subset corresponds to a binary string and vice versa. The is there are 1-1 correspondence
+	\end{proof}
+	
+	\textbf{Example}: Suppose $n=4$. The set of items $\{ 0,1,2,3\}$. So the total number of subsets is $16$. If we are looking the set $13$, we do a conversion a binary which is $1101$, so the loop
+\begin{verbatim}
+	for i in range(n): 
+	if mask \& (1 << i):
+	total_weight += weights[i] 
+	total_value += values[i]  
+\end{verbatim}
+ chooses the set $\{0,2,3\}$ as shown in table \ref{tab:mask1101}.
+
+\begin{table}[h]
+	\centering
+	\begin{tabular}{c|c|c|c}
+		$i$ & $1 \ll i$ & $1101 \,\&\, (1 \ll i)$ & chosen? \\
+		\hline
+		0 & 0001 & 0001 & $\checkmark$ \\
+		1 & 0010 & 0000 & $\times$ \\
+		2 & 0100 & 0100 & $\checkmark$ \\
+		3 & 1000 & 1000 & $\checkmark$
+	\end{tabular}
+	\caption{Bitwise check for the mask $1101$.}
+	\label{tab:mask1101}
+\end{table}
+
+\textbf{Experimentation:} 
+As we see from the table \ref{tab:exhaustive-search-results} for $n=27$, the algorithm takes $429.26$ seconds, which is about $7.15$ minutes.However, for $n=28$ the execution time is $894.68$ seconds, which is about $14.9$ minutes, it exceeds the $10$ minute limit.
+
+The result shows that the exponential nature of exhaustive seach. For small values of $n$, the method is fast, but as $n$ increases, the running time becomes larger.
+	
+	
+	\begin{table}[H]
+		\centering
+		\caption{Exhaustive search results for the 0/1 Kanapsack problem}
+		\label{tab:exhaustive-search-results}
+		\begin{tabular}{r r r r r r r}
+			\hline
+			$n$ & time (s) & subsets & best\_value & best\_weight & capacity & seed \\
+			\hline
+			4  & 0.000015   & 16        & 111 & 27  & 28  & 442  \\
+			5  & 0.000018   & 32        & 154 & 17  & 18  & 542  \\
+			6  & 0.000034   & 64        & 180 & 45  & 47  & 642  \\
+			7  & 0.000073   & 128       & 192 & 42  & 42  & 742  \\
+			8  & 0.000158   & 256       & 116 & 41  & 43  & 842  \\
+			9  & 0.000359   & 512       & 280 & 70  & 70  & 942  \\
+			10 & 0.000778   & 1024      & 311 & 53  & 54  & 1042 \\
+			11 & 0.001749   & 2048      & 321 & 54  & 60  & 1142 \\
+			12 & 0.003771   & 4096      & 357 & 73  & 74  & 1242 \\
+			13 & 0.011320   & 8192      & 313 & 92  & 94  & 1342 \\
+			14 & 0.027867   & 16384     & 467 & 84  & 85  & 1442 \\
+			15 & 0.052557   & 32768     & 305 & 100 & 103 & 1542 \\
+			16 & 0.111236   & 65536     & 367 & 94  & 96  & 1642 \\
+			17 & 0.282122   & 131072    & 482 & 86  & 87  & 1742 \\
+			18 & 0.553088   & 262144    & 508 & 101 & 103 & 1842 \\
+			19 & 1.174079   & 524288    & 367 & 133 & 133 & 1942 \\
+			20 & 2.393724   & 1048576   & 640 & 127 & 134 & 2042 \\
+			21 & 5.059396   & 2097152   & 658 & 146 & 146 & 2142 \\
+			22 & 10.669732  & 4194304   & 652 & 155 & 156 & 2242 \\
+			23 & 22.285228  & 8388608   & 648 & 132 & 135 & 2342 \\
+			24 & 48.408989  & 16777216  & 737 & 139 & 140 & 2442 \\
+			25 & 100.237246 & 33554432  & 780 & 141 & 144 & 2542 \\
+			26 & 206.530134 & 67108864  & 587 & 165 & 166 & 2642 \\
+			27 & 429.258819 & 134217728 & 795 & 154 & 154 & 2742 \\
+			28 & 894.677032 & 268435456 & 889 & 171 & 171 & 2842 \\
+			\hline
+		\end{tabular}
+	\end{table}
+
+
+
+
+	
+\end{sol}
+
+
+
+
+
+
+\section{BFS and DFS}
+
+\begin{ex}
+	Implement a Depth First Search algorithm to print the values of each node in a graph. Decide which data structure to use: adjacency list or matrix.
+\end{ex}
+\begin{sol}
+	For the graph traversal problems, we propose the following input graph figure \ref{fig:graph}. We choose to use adjacency matrix for the implementation and a stack. Starting from node 1, the algorithm visits a node, mark it as visited, and pushes its adjacent unvisited neighbors onto stack. The node´s values for the propose graph was: $(1 \, 2 \, 4 \, 5 \, 3 \, 7 \, 6 \, 8 \, 9 ) $
+	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\linewidth]{../images/graph}
+		\caption{}
+		\label{fig:graph}
+	\end{figure}
+	 
+	 The presented
+	
+	\[
+	A=
+	\left[
+	\begin{array}{c|ccccccccc}
+		& 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\ \hline
+		1 & 0 & 1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 \\
+		2 & 1 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 \\
+		3 & 0 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+		4 & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+		5 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+		6 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+		7 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 0 \\
+		8 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 1 \\
+		9 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0
+	\end{array}
+	\right]
+	\]
+	
+	
+\end{sol}
+
+
+
+
+
+\begin{ex}
+	Implement a Breadth First Search algorithm to print the values of each node in a graph. Decide which data structure to use: adjacency matrix or adjacency list.
+\end{ex}
+\begin{sol}
+	BFS was implemented using a queue and an adjacent matrix again, BFS explores the node level by level. Starting from node $1$, it first visits all immediate neighbors, then all vertices at distance 2, then all vertices at distance 3 and so on. The output of the propose graph problem was: $(1\, 2\, 3\, 6\, 5\, 7\, 4\, 8\, 9 )$
+\end{sol}
+
+
+
+
+
+
+\end{document}
